@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AloqaRouteImport } from './routes/aloqa'
+import { Route as MashinalarIndexRouteImport } from './routes/mashinalar.index'
+import { Route as MashinalarCarIdRouteImport } from './routes/mashinalar.$carId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AloqaRoute = AloqaRouteImport.update({
+  id: '/aloqa',
+  path: '/aloqa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MashinalarIndexRoute = MashinalarIndexRouteImport.update({
+  id: '/mashinalar/',
+  path: '/mashinalar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MashinalarCarIdRoute = MashinalarCarIdRouteImport.update({
+  id: '/mashinalar/$carId',
+  path: '/mashinalar/$carId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aloqa': typeof AloqaRoute
+  '/mashinalar/$carId': typeof MashinalarCarIdRoute
+  '/mashinalar/': typeof MashinalarIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aloqa': typeof AloqaRoute
+  '/mashinalar/$carId': typeof MashinalarCarIdRoute
+  '/mashinalar': typeof MashinalarIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aloqa': typeof AloqaRoute
+  '/mashinalar/$carId': typeof MashinalarCarIdRoute
+  '/mashinalar/': typeof MashinalarIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/aloqa' | '/mashinalar/$carId' | '/mashinalar/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/aloqa' | '/mashinalar/$carId' | '/mashinalar'
+  id: '__root__' | '/' | '/aloqa' | '/mashinalar/$carId' | '/mashinalar/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AloqaRoute: typeof AloqaRoute
+  MashinalarCarIdRoute: typeof MashinalarCarIdRoute
+  MashinalarIndexRoute: typeof MashinalarIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aloqa': {
+      id: '/aloqa'
+      path: '/aloqa'
+      fullPath: '/aloqa'
+      preLoaderRoute: typeof AloqaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mashinalar/': {
+      id: '/mashinalar/'
+      path: '/mashinalar'
+      fullPath: '/mashinalar/'
+      preLoaderRoute: typeof MashinalarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mashinalar/$carId': {
+      id: '/mashinalar/$carId'
+      path: '/mashinalar/$carId'
+      fullPath: '/mashinalar/$carId'
+      preLoaderRoute: typeof MashinalarCarIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AloqaRoute: AloqaRoute,
+  MashinalarCarIdRoute: MashinalarCarIdRoute,
+  MashinalarIndexRoute: MashinalarIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
